@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import type { ApiKey } from '@/lib/server/domains/api-keys'
+import type { PostListItem } from '@/lib/server/domains/posts/post.types'
 import type { PrincipalId, ApiKeyId, UserId } from '@opencoven-feedback/ids'
 
 // ── Mocks ──────────────────────────────────────────────────────────────────────
@@ -938,7 +939,7 @@ describe('MCP HTTP Handler', () => {
       expect(response.status).toBe(200)
       expect(vi.mocked(getCommentsWithReplies)).toHaveBeenCalledTimes(1)
       expect(vi.mocked(getCommentsWithReplies)).toHaveBeenLastCalledWith('post_test', undefined, {
-        includePrivate: false,
+        publicOnly: true,
       })
     })
 
@@ -959,7 +960,7 @@ describe('MCP HTTP Handler', () => {
       expect(response.status).toBe(200)
       expect(vi.mocked(getCommentsWithReplies)).toHaveBeenCalledTimes(1)
       expect(vi.mocked(getCommentsWithReplies)).toHaveBeenLastCalledWith('post_test', undefined, {
-        includePrivate: true,
+        publicOnly: false,
       })
     })
 
@@ -1733,7 +1734,7 @@ describe('MCP HTTP Handler', () => {
             voteCount: 1,
             commentCount: 1,
             boardId: 'board_test',
-            board: { name: 'Feedback' },
+            board: { id: 'board_test', name: 'Feedback', slug: 'feedback' },
             statusId: 'status_test',
             authorName: 'Portal User',
             ownerPrincipalId: null,
@@ -1743,7 +1744,7 @@ describe('MCP HTTP Handler', () => {
             isCommentsLocked: false,
             createdAt: new Date('2026-01-01'),
             deletedAt: null,
-          },
+          } as unknown as PostListItem,
         ],
         nextCursor: null,
         hasMore: false,

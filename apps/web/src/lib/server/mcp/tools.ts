@@ -2047,7 +2047,7 @@ async function getPostDetails(postId: PostId, auth: McpAuthContext): Promise<Cal
 
   const [post, comments, mergedPosts] = await Promise.all([
     getPostWithDetails(postId),
-    getCommentsWithReplies(postId, undefined, { includePrivate: includeTeamOnlyFields }),
+    getCommentsWithReplies(postId, undefined, { publicOnly: !includeTeamOnlyFields }),
     getMergedPosts(postId),
   ])
 
